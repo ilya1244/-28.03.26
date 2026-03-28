@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Мир Игр</title>
+  <style>
+    /* Общие стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px;
+      transition: background 0.5s ease;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #e94560;
+      text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+    }
+
+    p.description {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Галерея игр */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(4px);
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(233, 69, 96, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .game-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #00fff0;
+    }
+
+    .game-card p {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    /* Кнопка смены фона */
+    .controls {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      background: #e94560;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ff6b81;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 Мир Игр</h1>
+    <p class="description">
+      Добро пожаловать в волшебный мир видеоигр! Здесь ты найдёшь информацию о самых популярных и захватывающих играх последних лет.
+    </p>
+  </header>
+
+  <main>
+    <div class="games-grid" id="gamesContainer">
+      <!-- Игры будут добавлены через JavaScript -->
+    </div>
+  </main>
+
+  <div class="controls">
+    <button onclick="changeTheme()">Сменить фон</button>
+  </div>
+
+  <script>
+    // Данные об играх
+    const games = [
+      {
+        title: "The Witcher 3",
+        description: "Эпическое фэнтези-приключение с богатым сюжетом и открытым миром.",
+        image: "https://upload.wikimedia.org/wikipedia/en/0/0c/Witcher_3_cover_art.jpg"
+      },
+      {
+        title: "Red Dead Redemption 2",
+        description: "Захватывающая история о банде в Диком Западе США.",
+        image: "https://upload.wikimedia.org/wikipedia/en/6/60/Red_Dead_Redemption_II.jpg"
+      },
+      {
+        title: "Minecraft",
+        description: "Бесконечное творчество и выживание в кубическом мире.",
+        image: "https://upload.wikimedia.org/wikipedia/ru/2/25/Minecraft_%D0%9E%D1%84%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF.png"
+      },
+      {
+        title: "Cyberpunk 2077",
+        description: "Футуристический неоновый мир с глубокой системой прокачки.",
+        image: "https://upload.wikimedia.org/wikipedia/en/9/9f/Cyberpunk_2077_box_art.jpg"
+      }
+    ];
+
+    // Функция отображения игр
+    function renderGames() {
+      const container = document.getElementById('gamesContainer');
+      container.innerHTML = '';
+
+      games.forEach(game => {
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        card.innerHTML = `
+          <img src="${game.image}" alt="${game.title}" onerror="this.src='https://via.placeholder.com/220x140/333/fff?text=No+Image'">
+          <h3>${game.title}</h3>
+          <p>${game.description}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Функция смены темы
+    function changeTheme() {
+      const themes = [
+        'linear-gradient(135deg, #1a1a2e, #16213e)',
+        'linear-gradient(135deg, #0f3460, #1d1e33)',
+        'linear-gradient(135deg, #2c3e50, #4a6572)',
+        'linear-gradient(135deg, #000428, #004e92)'
+      ];
+      const randomTheme = themes[Math.floor(Math.random() * themes.length)];
+      document.body.style.background = randomTheme;
+    }
+
+    // Запуск при загрузке страницы
+    window.onload = renderGames;
+  </script>
+</body>
+</html>
